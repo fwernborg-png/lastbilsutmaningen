@@ -1,6 +1,7 @@
 import Confetti from "react-confetti";
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./App.css";
+import RouteQuiz from "./RouteQuiz.jsx";
 
 const categories = {
   roda_bilar: { label: "röda bilar", icon: "🚗" },
@@ -34,6 +35,7 @@ const distanceOptions = [
 
 export default function App() {
   const [screen, setScreen] = useState("start");
+  const [quizOpen, setQuizOpen] = useState(false);
   const [showRules, setShowRules] = useState(
   localStorage.getItem("bilsemester-hide-rules") !== "yes"
 );
@@ -570,6 +572,7 @@ if (isLocked) {
     </div>
   );
 }
+  if (quizOpen) return <RouteQuiz onClose={() => setQuizOpen(false)} />;
   return (
     <div className="app-shell">
       {countdown !== null && (
@@ -660,6 +663,10 @@ if (isLocked) {
                 STARTA SPEL
                 <small>🏆 Närmast vinner</small>
               </span>
+            </button>
+            <button type="button" className="quiz-entry" onClick={() => setQuizOpen(true)}>
+              <span aria-hidden="true">?</span>
+              <span><strong>Frågesport</strong><small>Lokala frågor längs vägen</small></span>
             </button>
           </section>
         </main>
