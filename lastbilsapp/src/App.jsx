@@ -1,6 +1,7 @@
 import Confetti from "react-confetti";
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./App.css";
+import "./HomeActions.css";
 import RouteQuiz from "./RouteQuiz.jsx";
 
 const categories = {
@@ -634,6 +635,18 @@ if (isLocked) {
           </section>
 
           <section className="pro-home-panel">
+            <div className="home-actions" aria-label="Spel på resan" role="group">
+              <button type="button" className="home-action home-action-count" onClick={() => setScreen("setup")}>
+                <span className="home-action-icon" aria-hidden="true">▶</span>
+                <span><strong>Starta spel</strong><small>Gissa och räkna · Närmast vinner</small></span>
+                <span className="home-action-arrow" aria-hidden="true">›</span>
+              </button>
+              <button type="button" className="home-action home-action-quiz" onClick={() => setQuizOpen(true)}>
+                <span className="home-action-icon" aria-hidden="true">?</span>
+                <span><strong>Frågesport</strong><small>Lokala frågor längs vägen</small></span>
+                <span className="home-action-arrow" aria-hidden="true">›</span>
+              </button>
+            </div>
             <div className="pro-feature-grid">
               <div className="pro-feature-card">
                 <span>🎯</span>
@@ -654,20 +667,6 @@ if (isLocked) {
               </div>
             </div>
 
-            <button
-              className="pro-start-button"
-              onClick={() => setScreen("setup")}
-            >
-              <span className="play-icon">▶</span>
-              <span>
-                STARTA SPEL
-                <small>🏆 Närmast vinner</small>
-              </span>
-            </button>
-            <button type="button" className="quiz-entry" onClick={() => setQuizOpen(true)}>
-              <span aria-hidden="true">?</span>
-              <span><strong>Frågesport</strong><small>Lokala frågor längs vägen</small></span>
-            </button>
           </section>
         </main>
       )}

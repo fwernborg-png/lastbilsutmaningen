@@ -1,0 +1,84 @@
+.pro-home .home-actions {
+  position: relative;
+  display: grid;
+  gap: 9px;
+  margin: 0 0 14px;
+}
+
+.pro-home .home-action {
+  display: grid;
+  grid-template-columns: 38px minmax(0, 1fr) 12px;
+  gap: 11px;
+  align-items: center;
+  text-align: left;
+  width: 100%;
+  min-height: 62px;
+  margin: 0;
+  padding: 9px 13px;
+  border: 1px solid transparent;
+  border-radius: 17px;
+  box-shadow: 0 3px 0 var(--home-edge), 0 5px 12px #080f3762;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+.pro-home .home-action-count {
+  color: #281803;
+  --home-edge: #bb410b;
+  background: linear-gradient(172deg, #ffc45f, #ff9234);
+  border-color: #ffcd7a;
+}
+.pro-home .home-action-quiz {
+  color: #172450;
+  --home-edge: #6373a3;
+  background: linear-gradient(165deg, #fffdfa, #edf2ff);
+  border-color: #f9f8ff;
+}
+.pro-home .home-action strong,
+.pro-home .home-action small { display: block; }
+.pro-home .home-action strong { font-size: clamp(17px, 4.8vw, 21px); line-height: 1.15; font-weight: 850; }
+.pro-home .home-action small { font-size: 13px; font-weight: 650; line-height: 1.25; margin-top: 3px; }
+.pro-home .home-action-icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  font-size: 19px;
+  font-weight: 850;
+  line-height: 1;
+  background: #472104;
+  color: #fff3da;
+}
+.pro-home .home-action-quiz .home-action-icon {
+  background: linear-gradient(145deg, #ff80a8, #ffae67);
+  color: #18244d;
+}
+.pro-home .home-action-arrow { font-size: 25px; line-height: 1; }
+.pro-home .home-action:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--home-edge), 0 3px 8px #080f3752;
+}
+.pro-home .home-action:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
+@media (max-width: 360px) {
+  .pro-home .home-action { gap: 8px; padding-inline: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pro-home .home-action { transition: none; }
+}
+
+.pro-home .pro-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.pro-home .pro-feature-grid .pro-feature-card {
+  min-width: 0;
+  margin: 0;
+  padding: 8px 3px 9px;
+  border-radius: 12px;
+}
+.pro-home .pro-feature-card span { font-size: 19px; line-height: 1.15; margin-bottom: 4px; }
+.pro-home .pro-feature-card strong { font-size: clamp(11px, 3.2vw, 14px); line-height: 1.15; margin-bottom: 4px; }
+.pro-home .pro-feature-card small { font-size: clamp(10px, 2.8vw, 12px); line-height: 1.2; }
