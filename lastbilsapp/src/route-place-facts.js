@@ -4,6 +4,9 @@ const populationSource = 'https://www.statistikdatabasen.scb.se/goto/sv/ssd/Land
 const year = 2025;
 
 export const placeFacts = {
+  loddekopinge: { population: 6652, year, populationSource }, // 1261TB109
+  vrigstad: { population: 1447, year, populationSource }, // 0684TB104
+  savsjo: { population: 5586, year, populationSource }, // 0684TC103
   veberod: { population: 5643, year, populationSource }, // 1281TB110
   sjobo: { // 1265TC105
     population: 8524, year, populationSource,
@@ -82,7 +85,10 @@ export const placeFacts = {
   orkelljunga: { population: 5473, year, populationSource }, // 1257TC104
   markaryd: { population: 4999, year, populationSource }, // 0767TC101
   ljungby: { population: 16073, year, populationSource }, // 0781TC106
-  varnamo: { population: 20329, year, populationSource }, // 0683TC110
+  varnamo: { population: 20329, year, populationSource, // 0683TC110
+    person: 'Möbelformgivaren Bruno Mathsson föddes i Värnamo 1907.',
+    personSource: 'https://kommun.varnamo.se/miniwebbar/digitalt-kulturarv/byggnadsminnen-och-kyrkliga-kulturminnen/byggnadsminnen-i-varnamo.html',
+  }, // 0683TC110
   skillingaryd: { population: 4261, year, populationSource }, // 0665TC104
   jonkoping: { population: 105888, year, populationSource }, // 0680TC107
   granna: { population: 2668, year, populationSource }, // 0680TB106
