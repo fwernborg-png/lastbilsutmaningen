@@ -1,0 +1,45 @@
+name: Bilsemester iPhone Ficktest
+on:
+  push:
+    branches: [test/bilsemester-ficktest-windows]
+    paths:
+      - ficktest-ios/**
+      - .github/workflows/bilsemester-ficktest-ios.yml
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Test distance logic
+        working-directory: ficktest-ios
+        run: |
+          swiftc Ficktest/PocketDistance.swift Tests/main.swift -o "$RUNNER_TEMP/pocket-distance-tests"
+          "$RUNNER_TEMP/pocket-distance-tests"
+      - name: Build unsigned iPhone app
+        working-directory: ficktest-ios
+        run: |
+          xcodebuild -project BilsemesterFicktest.xcodeproj -scheme BilsemesterFicktest -configuration Release -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/bilsemester-xcode" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+      - name: Package for local signing
+        run: |
+          set -euo pipefail
+          product="$RUNNER_TEMP/bilsemester-xcode/Build/Products/Release-iphoneos"
+          app="$(find "$product" -maxdepth 1 -type d -name '*.app' -print -quit)"
+          test -n "$app"
+          plist="$app/Info.plist"
+          /usr/libexec/PlistBuddy -c 'Print :UIBackgroundModes' "$plist" | grep -qw location
+          /usr/libexec/PlistBuddy -c 'Print :UIBackgroundModes' "$plist" | grep -qw audio
+          mkdir -p "$RUNNER_TEMP/bilsemester-ipa/Payload"
+          cp -R "$app" "$RUNNER_TEMP/bilsemester-ipa/Payload/"
+          cd "$RUNNER_TEMP/bilsemester-ipa"
+          zip -qr Bilsemester-Ficktest-osignerad.ipa Payload
+          unzip -tq Bilsemester-Ficktest-osignerad.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Bilsemester-Ficktest-osignerad
+          path: ${{ runner.temp }}/bilsemester-ipa/Bilsemester-Ficktest-osignerad.ipa
+          retention-days: 3

@@ -1,0 +1,49 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 56;
+ objects = {
+  AC0000000000000000000001 = {
+   isa = PBXProject; attributes = { LastUpgradeCheck = 1620; };
+   buildConfigurationList = AC0000000000000000000010; compatibilityVersion = "Xcode 14.0";
+   developmentRegion = sv; hasScannedForEncodings = 0; knownRegions = (sv, Base);
+   mainGroup = AC0000000000000000000003; productRefGroup = AC0000000000000000000004;
+   projectDirPath = ""; projectRoot = ""; targets = (AC0000000000000000000002,);
+  };
+  AC0000000000000000000002 = {
+   isa = PBXNativeTarget; buildConfigurationList = AC0000000000000000000011;
+   buildPhases = (AC0000000000000000000009, AC000000000000000000000A, AC000000000000000000000B,);
+   buildRules = (); dependencies = (); name = BilsemesterFicktest;
+   productName = BilsemesterFicktest; productReference = AC0000000000000000000008;
+   productType = "com.apple.product-type.application";
+  };
+  AC0000000000000000000003 = { isa = PBXGroup; children = (AC0000000000000000000005, AC0000000000000000000004,); sourceTree = "<group>"; };
+  AC0000000000000000000004 = { isa = PBXGroup; children = (AC0000000000000000000008,); name = Products; sourceTree = "<group>"; };
+  AC0000000000000000000005 = { isa = PBXGroup; children = (AC0000000000000000000006, AC0000000000000000000007, AC000000000000000000000C,); path = Ficktest; sourceTree = "<group>"; };
+  AC0000000000000000000006 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BilsemesterFicktestApp.swift; sourceTree = "<group>"; };
+  AC0000000000000000000007 = { isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PocketDistance.swift; sourceTree = "<group>"; };
+  AC0000000000000000000008 = { isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = BilsemesterFicktest.app; sourceTree = BUILT_PRODUCTS_DIR; };
+  AC0000000000000000000009 = { isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (AC000000000000000000000D, AC000000000000000000000E,); runOnlyForDeploymentPostprocessing = 0; };
+  AC000000000000000000000A = { isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  AC000000000000000000000B = { isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  AC000000000000000000000C = { isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+  AC000000000000000000000D = { isa = PBXBuildFile; fileRef = AC0000000000000000000006; };
+  AC000000000000000000000E = { isa = PBXBuildFile; fileRef = AC0000000000000000000007; };
+  AC0000000000000000000010 = { isa = XCConfigurationList; buildConfigurations = (AC0000000000000000000012, AC0000000000000000000013,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  AC0000000000000000000011 = { isa = XCConfigurationList; buildConfigurations = (AC0000000000000000000014, AC0000000000000000000015,); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+  AC0000000000000000000012 = { isa = XCBuildConfiguration; name = Debug; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SWIFT_VERSION = 5.0; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; }; };
+  AC0000000000000000000013 = { isa = XCBuildConfiguration; name = Release; buildSettings = { SDKROOT = iphoneos; IPHONEOS_DEPLOYMENT_TARGET = 16.0; SWIFT_VERSION = 5.0; SWIFT_COMPILATION_MODE = wholemodule; }; };
+  AC0000000000000000000014 = { isa = XCBuildConfiguration; name = Debug; buildSettings = {
+    CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = ""; ENABLE_PREVIEWS = YES; GENERATE_INFOPLIST_FILE = NO;
+    INFOPLIST_FILE = Ficktest/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = se.fwernborg.bilsemester.ficktest;
+    PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = 1; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+  }; };
+  AC0000000000000000000015 = { isa = XCBuildConfiguration; name = Release; buildSettings = {
+    CODE_SIGN_STYLE = Automatic; DEVELOPMENT_TEAM = ""; GENERATE_INFOPLIST_FILE = NO;
+    INFOPLIST_FILE = Ficktest/Info.plist; PRODUCT_BUNDLE_IDENTIFIER = se.fwernborg.bilsemester.ficktest;
+    PRODUCT_NAME = "$(TARGET_NAME)"; TARGETED_DEVICE_FAMILY = 1; SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+  }; };
+ };
+ rootObject = AC0000000000000000000001;
+}
